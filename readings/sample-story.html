@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Highway Eco-Quest · Wildlife Salvage Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Jua&family=Noto+Sans+KR:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-cream: #fffaf2;
+      --bg-blush: #ffeef5;
+      --bg-mint: #e8fcf5;
+      --bg-sky: #eaf5ff;
+      --bg-lemon: #fff8d6;
+      --bg-lavender: #f4ecff;
+      --bg-peach: #fff0e6;
+
+      --ink: #29253d;
+      --muted: #5e5975;
+
+      --pink: #ff6fa8;
+      --pink-deep: #e24685;
+      --mint: #24c3b2;
+      --mint-deep: #0f9688;
+      --sky: #4da3ff;
+      --sky-deep: #1d76d8;
+      --sun: #ffbe2e;
+      --sun-deep: #c97a00;
+      --purple: #9b6dff;
+      --purple-deep: #6a38d9;
+      --coral: #ff8c69;
+      --green: #22c55e;
+      --red: #f43f5e;
+
+      --card: rgba(255, 255, 255, 0.94);
+      --shadow-pop: 0 12px 28px rgba(126, 98, 168, 0.14);
+      --shadow-soft: 0 6px 16px rgba(126, 98, 168, 0.1);
+      --radius-xl: 30px;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-pill: 999px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Fredoka", "Noto Sans KR", -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink);
+      min-height: 100vh;
+      padding: 20px 14px 70px;
+      line-height: 1.6;
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at 8% 10%, var(--bg-blush) 0%, transparent 38%),
+        radial-gradient(circle at 92% 12%, var(--bg-sky) 0%, transparent 40%),
+        radial-gradient(circle at 85% 85%, var(--bg-mint) 0%, transparent 42%),
+        radial-gradient(circle at 15% 88%, var(--bg-lemon) 0%, transparent 42%),
+        radial-gradient(circle at 50% 48%, var(--bg-lavender) 0%, transparent 48%),
+        var(--bg-cream);
+    }
+
+    .wrap {
+      max-width: 940px;
+      margin: 0 auto;
+    }
+
+    /* Top HUD */
+    .hud {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(14px);
+      border: 2.5px solid #ffd6e8;
+      padding: 12px 18px;
+      border-radius: 24px;
+      box-shadow: var(--shadow-pop);
+      position: sticky;
+      top: 10px;
+      z-index: 50;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--pink-deep);
+    }
+
+    .home-link {
+      text-decoration: none;
+      background: var(--bg-lemon);
+      color: #8c5200;
+      border: 2px solid #ffd466;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 0.84rem;
+      font-weight: 700;
+      transition: transform 0.14s ease, background 0.14s ease;
+    }
+
+    .home-link:hover {
+      transform: translateY(-2px);
+      background: #ffefad;
+    }
+
+    .badge-pill {
+      background: linear-gradient(135deg, #ffe270, #ff9ebb);
+      color: #2b2340;
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 4px 11px;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid #ffffff;
+      box-shadow: 0 3px 8px rgba(255, 111, 168, 0.2);
+    }
+
+    .stats {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .stat-box {
+      background: linear-gradient(135deg, var(--bg-lavender), var(--bg-sky));
+      border: 2px solid #e2d6ff;
+      color: var(--ink);
+      padding: 6px 12px;
+      border-radius: 14px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .btn {
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 700;
+      border-radius: 14px;
+      padding: 9px 15px;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.9rem;
+    }
+
+    .btn:active { transform: scale(0.96); }
+    .btn:hover { transform: translateY(-2px); filter: brightness(1.03); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #63b3ff, #3b82f6);
+      color: #fff;
+      box-shadow: 0 6px 15px rgba(59, 130, 246, 0.3);
+    }
+
+    .btn-pink {
+      background: linear-gradient(135deg, #ff7eb3, #ff9966);
+      color: #fff;
+      box-shadow: 0 6px 15px rgba(255, 126, 179, 0.32);
+    }
+
+    .btn-amber {
+      background: linear-gradient(135deg, #ffd147, #ff9d3b);
+      color: #2c223c;
+      box-shadow: 0 6px 15px rgba(255, 173, 51, 0.32);
+    }
+
+    .btn-emerald {
+      background: linear-gradient(135deg, #38d9a9, #12b886);
+      color: #fff;
+      box-shadow: 0 6px 15px rgba(18, 184, 134, 0.3);
+    }
+
+    .btn-purple {
+      background: linear-gradient(135deg, #b18aff, #845ef7);
+      color: #fff;
+      box-shadow: 0 6px 15px rgba(132, 94, 247, 0.28);
+    }
+
+    .btn-soft {
+      background: #f3effc;
+      color: var(--ink);
+      border: 2px solid #dfd3fa;
+    }
+
+    /* Hero */
+    .hero {
+      margin-top: 20px;
+      background: linear-gradient(125deg, #ffe3ee 0%, #e3f4ff 48%, #e2fcf2 100%);
+      border: 3px solid #ffffff;
+      color: var(--ink);
+      border-radius: var(--radius-xl);
+      padding: 30px 26px;
+      box-shadow: var(--shadow-pop);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "✦";
+      position: absolute;
+      top: 16px;
+      right: 24px;
+      font-size: 1.7rem;
+      color: var(--pink);
+      animation: twinkle 2.8s ease-in-out infinite;
+    }
+
+    .hero::after {
+      content: "🦌🌿🌈";
+      position: absolute;
+      right: 18px;
+      bottom: -6px;
+      font-size: 3.6rem;
+      opacity: 0.26;
+      pointer-events: none;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.65; }
+      50% { transform: scale(1.2) rotate(15deg); opacity: 1; }
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: var(--bg-lemon);
+      color: #965600;
+      border: 2px dashed #ffc947;
+      border-radius: var(--radius-pill);
+      padding: 4px 14px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      font-family: "Jua", "Fredoka", sans-serif;
+      font-size: clamp(1.65rem, 4vw, 2.45rem);
+      line-height: 1.24;
+      font-weight: 400;
+      color: #241e38;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 span {
+      color: var(--pink-deep);
+      text-decoration: underline wavy #ff9ec7 3px;
+      text-underline-offset: 5px;
+    }
+
+    .hero p {
+      font-size: 1rem;
+      line-height: 1.6;
+      max-width: 680px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .progress-track {
+      margin-top: 18px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 2px solid #e4d8fa;
+      height: 15px;
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+      padding: 2px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(90deg, #ff7eb3, #ffd147, #38d9a9, #63b3ff);
+      transition: width 0.45s ease;
+    }
+
+    /* Sections */
+    .section {
+      margin-top: 22px;
+      background: var(--card);
+      border-radius: var(--radius-xl);
+      padding: 24px;
+      box-shadow: var(--shadow-pop);
+      border: 2.5px solid #ffffff;
+    }
+
+    #listening-lab { border-color: #d4ecff; }
+    #vocab-lab     { border-color: #ffd9ea; }
+    #quiz-lab      { border-color: #cef7e8; }
+    #safety-lab    { border-color: #ffebbd; }
+    #speaking-lab  { border-color: #e6d8ff; }
+
+    .sec-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 2px dashed #ece5f7;
+    }
+
+    .sec-title {
+      font-family: "Jua", "Fredoka", sans-serif;
+      font-size: 1.4rem;
+      font-weight: 400;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #251f3a;
+    }
+
+    .kr-sub {
+      font-size: 0.86rem;
+      color: var(--muted);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    /* Clip Audio Deck */
+    .clip-tabs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .clip-tab {
+      background: #f8f6ff;
+      border: 2.5px solid #e5dcf9;
+      border-radius: 18px;
+      padding: 13px;
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.16s ease;
+    }
+
+    .clip-tab:hover {
+      transform: translateY(-2px);
+      background: #fff2f8;
+      border-color: #ffb8d6;
+    }
+
+    .clip-tab.active {
+      background: linear-gradient(135deg, #e8f4ff, #f6efff);
+      border-color: var(--sky);
+      box-shadow: 0 6px 16px rgba(77, 163, 255, 0.22);
+    }
+
+    .clip-tab .tag {
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--purple-deep);
+      background: #ece3ff;
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+    }
+
+    .clip-tab .name {
+      font-weight: 700;
+      font-size: 0.98rem;
+      margin-top: 6px;
+      color: var(--ink);
+    }
+
+    .clip-tab .time {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 2px;
+      font-weight: 600;
+    }
+
+    .player-panel {
+      background: linear-gradient(135deg, #fff5fa 0%, #eef7ff 55%, #effcf7 100%);
+      border: 2.5px solid #dbeeff;
+      color: var(--ink);
+      border-radius: 22px;
+      padding: 18px;
+    }
+
+    .player-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .range-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.85);
+      padding: 6px 12px;
+      border-radius: 12px;
+      border: 1.5px solid #dce9ff;
+      margin-left: auto;
+    }
+
+    .script-box {
+      background: #ffffff;
+      border: 2px solid #e7e0f7;
+      border-radius: 16px;
+      padding: 15px 16px;
+      line-height: 1.7;
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: var(--ink);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .script-kr {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 2px dashed #ffe0ed;
+      color: #9e3b67;
+      background: #fff9fb;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      display: none;
+    }
+
+    .script-kr.show { display: block; }
+
+    /* Vocab Cards */
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 14px;
+    }
+
+    .v-card {
+      background: #ffffff;
+      border: 2.5px solid #ece5f7;
+      border-radius: 20px;
+      padding: 15px;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .v-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 6px;
+      background: var(--card-accent, var(--pink));
+    }
+
+    .v-card:nth-child(6n+1) { --card-accent: #ff7eb3; background: #fff9fc; }
+    .v-card:nth-child(6n+2) { --card-accent: #4da3ff; background: #f5faff; }
+    .v-card:nth-child(6n+3) { --card-accent: #24c3b2; background: #f3fefb; }
+    .v-card:nth-child(6n+4) { --card-accent: #ffbe2e; background: #fffdf3; }
+    .v-card:nth-child(6n+5) { --card-accent: #9b6dff; background: #faf6ff; }
+    .v-card:nth-child(6n+6) { --card-accent: #ff8c69; background: #fff8f5; }
+
+    .v-card:hover {
+      transform: translateY(-4px) scale(1.01);
+      box-shadow: var(--shadow-pop);
+    }
+
+    .v-word {
+      font-size: 1.14rem;
+      font-weight: 800;
+      color: #251f3a;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .v-pos {
+      font-size: 0.72rem;
+      background: #ffffff;
+      border: 1.5px solid #e2d8f5;
+      color: var(--purple-deep);
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      font-weight: 800;
+    }
+
+    .v-def {
+      margin-top: 7px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #3a3452;
+    }
+
+    .v-ex {
+      margin-top: 7px;
+      font-size: 0.83rem;
+      color: var(--muted);
+      font-style: italic;
+      font-weight: 600;
+    }
+
+    /* Questions */
+    .q-block {
+      background: #ffffff;
+      border: 2.5px solid #e2f5ee;
+      border-radius: 20px;
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .q-block:nth-child(even) {
+      background: #fffafd;
+      border-color: #ffe0ed;
+    }
+
+    .q-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .q-badge {
+      background: linear-gradient(135deg, #fff0b8, #ffe0f0);
+      color: #7c3f00;
+      border: 1.5px solid #ffd466;
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 4px 11px;
+      border-radius: var(--radius-pill);
+    }
+
+    .q-stem {
+      font-size: 1.04rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+
+    .opts {
+      display: grid;
+      gap: 9px;
+    }
+
+    .opt-btn {
+      text-align: left;
+      font-family: inherit;
+      background: #faf8ff;
+      border: 2px solid #e2d8f5;
+      color: var(--ink);
+      border-radius: 14px;
+      padding: 11px 15px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      transform: translateX(3px);
+      border-color: var(--pink);
+      background: #fff2f8;
+    }
+
+    .opt-btn.correct {
+      background: #d8fae9;
+      border-color: #18b57e;
+      color: #095c40;
+    }
+
+    .opt-btn.wrong {
+      background: #ffe1e8;
+      border-color: #f43f5e;
+      color: #941732;
+    }
+
+    .q-feedback {
+      margin-top: 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      min-height: 20px;
+    }
+
+    /* Safety Simulator */
+    .sim-box {
+      background: linear-gradient(135deg, #fff9db 0%, #eafff7 55%, #eef7ff 100%);
+      border: 2.5px solid #ffe08a;
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .sim-scenario {
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin: 12px 0 16px;
+      background: rgba(255, 255, 255, 0.85);
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 2px solid #fff;
+    }
+
+    .sim-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Speaking Builder */
+    .speaking-card {
+      background: linear-gradient(135deg, #f8f2ff, #fff3f8);
+      border: 2.5px solid #e5d4ff;
+      border-radius: 22px;
+      padding: 18px;
+    }
+
+    .sentence-builder {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      font-size: 1.04rem;
+      font-weight: 700;
+      line-height: 1.8;
+    }
+
+    select {
+      font-family: inherit;
+      padding: 8px 13px;
+      border-radius: 12px;
+      border: 2px solid #c5aff7;
+      font-size: 0.95rem;
+      font-weight: 700;
+      background: #ffffff;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .preview-bubble {
+      margin-top: 14px;
+      background: #ffffff;
+      border: 2px dashed #c89eff;
+      border-radius: 16px;
+      padding: 12px 16px;
+      font-weight: 800;
+      font-size: 1.04rem;
+      color: var(--purple-deep);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: linear-gradient(135deg, #ff7eb3, #845ef7);
+      color: #fff;
+      border: 2px solid #ffffff;
+      padding: 12px 18px;
+      border-radius: 16px;
+      font-weight: 800;
+      box-shadow: var(--shadow-pop);
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.25s ease;
+      z-index: 99;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- Top HUD -->
+    <header class="hud">
+      <div class="brand">
+        <a class="home-link" href="../index.html">🏠 목록으로</a>
+        <span>🦌 Highway Eco-Quest</span>
+        <span class="badge-pill">Story 01 · Grades 4–6</span>
+      </div>
+      <div class="stats">
+        <div class="stat-box">⭐ XP: <span id="xpVal">0</span></div>
+        <div class="stat-box">🔥 Streak: <span id="streakVal">0</span></div>
+        <button class="btn btn-purple" id="soundToggleBtn" title="Toggle Sound FX">🔊 SFX ON</button>
+        <button class="btn btn-amber" id="bgmBtn" title="Toggle Ambient Sound">🎵 Beat</button>
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-tag">✨ Reading · Listening · Safety &amp; Speaking Lab ✨</div>
+      <h1>Eating Roadkill? Why <span>Wildlife Salvage</span> Is Growing!</h1>
+      <p>
+        Listen to colorful story clips, tap word cards to hear clear English, solve missions, play the safety detective game, and speak like a young science reporter!
+      </p>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressBar"></div>
+      </div>
+    </section>
+
+    <!-- 1. Clip Listening Lab -->
+    <section class="section" id="listening-lab">
+      <div class="sec-head">
+        <div>
+          <div class="sec-title">🎧 1. Cut-Clip Listening Lab</div>
+          <div class="kr-sub">원하는 구간(Clip)을 골라 듣고 바로 아래 문제에 도전해 보세요! (외부 MP3 파일이 있다면 코드의 AUDIO_CLIPS에 연결 가능)</div>
+        </div>
+        <span class="badge-pill">4 Clips</span>
+      </div>
+
+      <div class="clip-tabs" id="clipTabs"></div>
+
+      <div class="player-panel">
+        <div class="player-controls">
+          <button class="btn btn-emerald" id="playClipBtn">▶ Play Clip</button>
+          <button class="btn btn-soft" id="stopClipBtn">⏹ Stop</button>
+          <button class="btn btn-pink" id="toggleKrBtn">🇰🇷 Korean Hint</button>
+          <div class="range-wrap">
+            <label for="rateRange">Speed:</label>
+            <input type="range" id="rateRange" min="0.7" max="1.2" step="0.1" value="0.95" />
+            <span id="rateVal">0.95x</span>
+          </div>
+        </div>
+        <div class="script-box">
+          <div id="clipTranscript"></div>
+          <div class="script-kr" id="clipKorean"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Vocabulary Cards -->
+    <section class="section" id="vocab-lab">
+      <div class="sec-head">
+        <div>
+          <div class="sec-title">🃏 2. Power Word Cards</div>
+          <div class="kr-sub">알록달록 단어를 누르면 영어 발음이 재생되고 XP가 올라가요!</div>
+        </div>
+        <span class="badge-pill">Tap to Hear</span>
+      </div>
+      <div class="vocab-grid" id="vocabGrid"></div>
+    </section>
+
+    <!-- 3. Clip-Linked Quiz -->
+    <section class="section" id="quiz-lab">
+      <div class="sec-head">
+        <div>
+          <div class="sec-title">🧩 3. Listen &amp; Solve Missions</div>
+          <div class="kr-sub">각 미션의 Clip 버튼을 먼저 누르고 정답을 골라 보세요.</div>
+        </div>
+        <span class="badge-pill">+20 XP each</span>
+      </div>
+      <div id="quizContainer"></div>
+    </section>
+
+    <!-- 4. Safety Detective -->
+    <section class="section" id="safety-lab">
+      <div class="sec-head">
+        <div>
+          <div class="sec-title">🕵️ 4. Road Safety Detective</div>
+          <div class="kr-sub">야생동물 사고 상황에서 안전한 선택인지 위험한 선택인지 판단해 보세요!</div>
+        </div>
+        <button class="btn btn-primary" id="nextSimBtn">Next Case ➔</button>
+      </div>
+      <div class="sim-box">
+        <div class="q-badge" id="simCaseTag">CASE #1</div>
+        <div class="sim-scenario" id="simScenario"></div>
+        <div class="sim-actions">
+          <button class="btn btn-emerald" onclick="judgeSim('safe')">✅ Safe / Good Rule</button>
+          <button class="btn btn-amber" onclick="judgeSim('risky')">⚠️ Risky / Never Do</button>
+        </div>
+        <div class="q-feedback" id="simFeedback"></div>
+      </div>
+    </section>
+
+    <!-- 5. Speaking Studio -->
+    <section class="section" id="speaking-lab">
+      <div class="sec-head">
+        <div>
+          <div class="sec-title">🎤 5. Mini Reporter Studio</div>
+          <div class="kr-sub">나만의 영어 문장을 만들고 소리 내어 읽어 보세요.</div>
+        </div>
+      </div>
+      <div class="speaking-card">
+        <div class="sentence-builder">
+          <span>I think</span>
+          <select id="selTopic">
+            <option value="wildlife bridges and fences">wildlife bridges and fences</option>
+            <option value="checking food safety carefully">checking food safety carefully</option>
+            <option value="protecting wild animals">protecting wild animals</option>
+          </select>
+          <span>can help</span>
+          <select id="selOutcome">
+            <option value="keep animals and drivers safe.">keep animals and drivers safe.</option>
+            <option value="prevent food from spoiling.">prevent food from spoiling.</option>
+            <option value="give scientists helpful clues.">give scientists helpful clues.</option>
+          </select>
+          <button class="btn btn-pink" id="speakCustomBtn">🔊 Say My Sentence</button>
+        </div>
+        <div class="preview-bubble" id="customPreview"></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toastBox"></div>
+
+  <script>
+    const AUDIO_CLIPS = [
+      {
+        id: "clip1",
+        tag: "Clip 1 · Big Numbers",
+        title: "How Many Animals?",
+        range: "00:00 – 00:35",
+        src: "",
+        startSec: 0,
+        endSec: 35,
+        en: "Every year in the U.S., drivers hit one to two million large animals like deer and elk. In fact, there is a big animal crash about every 15 seconds.",
+        kr: "미국에서는 매년 사슴이나 엘크 같은 대형 동물이 차에 치이는 일이 100만~200만 건 발생하며, 약 15초마다 한 번꼴로 큰 사고가 납니다."
+      },
+      {
+        id: "clip2",
+        tag: "Clip 2 · Why People Care",
+        title: "Free-Range & Rules",
+        range: "00:36 – 01:15",
+        src: "",
+        startSec: 36,
+        endSec: 75,
+        en: "Around 30 states allow roadkill salvage with rules. Some people think wild animals living freely is better than factory farms, while others focus on safety.",
+        kr: "약 30개 주에서 규정에 따라 로드킬 수거를 허용합니다. 공장식 축산보다 자유롭게 산 야생동물을 떠올리는 사람도 있고, 안전을 중시하는 사람도 있습니다."
+      },
+      {
+        id: "clip3",
+        tag: "Clip 3 · Safety First",
+        title: "Hot Days & Spoilage",
+        range: "01:16 – 01:55",
+        src: "",
+        startSec: 76,
+        endSec: 115,
+        en: "Heat makes meat spoil fast, so people rarely salvage on hot summer days. Salvagers must check carefully and follow state reporting rules.",
+        kr: "더위 때문에 고기가 빨리 상하므로 한여름 더운 날에는 거의 수거하지 않습니다. 꼼꼼히 살피고 주 정부의 신고 규정을 지켜야 합니다."
+      },
+      {
+        id: "clip4",
+        tag: "Clip 4 · Smart Data",
+        title: "Helping Wildlife Cross",
+        range: "01:56 – 02:30",
+        src: "",
+        startSec: 116,
+        endSec: 150,
+        en: "When people report where an animal was found, map data helps states build fences and wildlife crossings so fewer animals get hurt.",
+        kr: "동물이 발견된 위치를 신고하면 그 데이터가 주 정부가 울타리와 동물 통로를 만들어 사고를 줄이는 데 도움이 됩니다."
+      }
+    ];
+
+    const VOCAB = [
+      { word: "salvage", pos: "verb/noun", def: "안전하게 거두다 / 수거", ex: "Rules explain how people can salvage safely." },
+      { word: "collision", pos: "noun", def: "충돌, 부딪힘", ex: "Wildlife crossings help stop car collisions." },
+      { word: "spoil", pos: "verb", def: "(음식이) 상하다", ex: "Meat can spoil quickly on hot days." },
+      { word: "rule", pos: "noun", def: "규칙, 규정", ex: "Always check local rules and ask an adult." },
+      { word: "crossing", pos: "noun", def: "건널목, 통로", ex: "A wildlife crossing lets deer pass safely." },
+      { word: "data", pos: "noun", def: "정보, 자료", ex: "Location data helps planners build safer roads." }
+    ];
+
+    const QUESTIONS = [
+      {
+        clipIdx: 0,
+        badge: "Listening · Clip 1",
+        stem: "About how often does a large animal collision happen in the U.S.?",
+        options: ["Every 15 seconds", "Once a year", "Only in winter"],
+        answer: 0,
+        explain: "Clip 1 mentions a large animal crash roughly every 15 seconds!"
+      },
+      {
+        clipIdx: 1,
+        badge: "Listening · Clip 2",
+        stem: "About how many U.S. states allow some roadkill salvage?",
+        options: ["About 5 states", "Around 30 states", "All 100 states"],
+        answer: 1,
+        explain: "Around 30 states allow salvage under specific rules."
+      },
+      {
+        clipIdx: 2,
+        badge: "Listening · Clip 3",
+        stem: "Why do people avoid salvaging on very hot summer days?",
+        options: ["Cars drive slower in summer", "Heat causes food to spoil quickly", "Deer sleep on highways in July"],
+        answer: 1,
+        explain: "High heat speeds up spoilage, making meat unsafe."
+      },
+      {
+        clipIdx: 3,
+        badge: "Listening · Clip 4",
+        stem: "How can reporting where an animal is found help nature?",
+        options: ["It helps build wildlife crossings and fences", "It turns highways into playgrounds", "It stops rain from falling"],
+        answer: 0,
+        explain: "Location data guides safer road planning like wildlife crossings and fences."
+      }
+    ];
+
+    const SIM_CASES = [
+      {
+        tag: "CASE #1 · SUMMER HEAT",
+        text: "It is 35°C (95°F) on a sunny afternoon, and an animal has been on the road for hours.",
+        type: "risky",
+        msg: "Right! Hot weather makes meat spoil fast—never eat unsafe food."
+      },
+      {
+        tag: "CASE #2 · HIGHWAY SAFETY",
+        text: "A kid runs onto a busy highway to look closely at a hurt animal.",
+        type: "risky",
+        msg: "Right! Moving cars are super dangerous. Stay far away and tell a trusted adult."
+      },
+      {
+        tag: "CASE #3 · SMART MAPPING",
+        text: "Officials use crash location reports to build a green bridge over a highway.",
+        type: "safe",
+        msg: "Awesome! Wildlife bridges give animals a safe way across busy roads."
+      }
+    ];
+
+    let xp = 0;
+    let streak = 0;
+    let sfxEnabled = true;
+    let bgmPlaying = false;
+    let bgmTimer = null;
+    let currentClipIdx = 0;
+    let simIdx = 0;
+    let audioEl = new Audio();
+    let clipPoll = null;
+    let ctx = null;
+
+    function getAudioCtx() {
+      if (!ctx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        ctx = new AudioContext();
+      }
+      if (ctx.state === "suspended") ctx.resume();
+      return ctx;
+    }
+
+    function playTone(freq, duration = 0.14, type = "sine", delay = 0, gainVal = 0.12) {
+      if (!sfxEnabled) return;
+      const ac = getAudioCtx();
+      const osc = ac.createOscillator();
+      const gain = ac.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, ac.currentTime + delay);
+      gain.gain.setValueAtTime(gainVal, ac.currentTime + delay);
+      gain.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + delay + duration);
+      osc.connect(gain);
+      gain.connect(ac.destination);
+      osc.start(ac.currentTime + delay);
+      osc.stop(ac.currentTime + delay + duration);
+    }
+
+    function sfxCorrect() {
+      playTone(523.25, 0.12, "triangle", 0, 0.15);
+      playTone(659.25, 0.12, "triangle", 0.1, 0.15);
+      playTone(783.99, 0.22, "triangle", 0.2, 0.18);
+    }
+
+    function sfxWrong() {
+      playTone(220, 0.18, "sawtooth", 0, 0.11);
+      playTone(174.61, 0.24, "sawtooth", 0.14, 0.11);
+    }
+
+    function sfxClick() {
+      playTone(587.33, 0.06, "sine", 0, 0.08);
+    }
+
+    function toggleBgm() {
+      sfxClick();
+      bgmPlaying = !bgmPlaying;
+      const btn = document.getElementById("bgmBtn");
+      if (bgmPlaying) {
+        btn.textContent = "⏹ Beat ON";
+        const notes = [261.63, 329.63, 392.0, 523.25, 392.0, 329.63];
+        let step = 0;
+        bgmTimer = setInterval(() => {
+          playTone(notes[step % notes.length], 0.15, "sine", 0, 0.045);
+          step++;
+        }, 380);
+        showToast("🎵 Playful adventure beat started!");
+      } else {
+        btn.textContent = "🎵 Beat";
+        clearInterval(bgmTimer);
+      }
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toastBox");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2200);
+    }
+
+    function addXp(pts) {
+      xp += pts;
+      document.getElementById("xpVal").textContent = xp;
+      const pct = Math.min(100, Math.round((xp / 140) * 100));
+      document.getElementById("progressBar").style.width = pct + "%";
+    }
+
+    function speakText(text, rate = 0.95) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = "en-US";
+      utter.rate = rate;
+      utter.pitch = 1.05;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function stopAllAudio() {
+      clearInterval(clipPoll);
+      audioEl.pause();
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    }
+
+    function playClip(idx) {
+      selectClip(idx);
+      stopAllAudio();
+      const clip = AUDIO_CLIPS[idx];
+      const rate = parseFloat(document.getElementById("rateRange").value) || 0.95;
+      playTone(700, 0.08, "triangle", 0, 0.1);
+
+      if (clip.src) {
+        audioEl.src = clip.src;
+        audioEl.playbackRate = rate;
+        audioEl.currentTime = clip.startSec || 0;
+        audioEl.play();
+        clipPoll = setInterval(() => {
+          if (clip.endSec && audioEl.currentTime >= clip.endSec) {
+            audioEl.pause();
+            clearInterval(clipPoll);
+          }
+        }, 200);
+      } else {
+        speakText(clip.en, rate);
+      }
+      showToast(`🎧 Playing ${clip.tag}`);
+    }
+
+    function selectClip(idx) {
+      currentClipIdx = idx;
+      document.querySelectorAll(".clip-tab").forEach((el, i) => {
+        el.classList.toggle("active", i === idx);
+      });
+      const clip = AUDIO_CLIPS[idx];
+      document.getElementById("clipTranscript").textContent = clip.en;
+      document.getElementById("clipKorean").textContent = clip.kr;
+    }
+
+    function renderClips() {
+      const wrap = document.getElementById("clipTabs");
+      wrap.innerHTML = AUDIO_CLIPS.map((c, i) => `
+        <button class="clip-tab ${i === 0 ? "active" : ""}" onclick="playClip(${i})">
+          <div class="tag">${c.tag}</div>
+          <div class="name">${c.title}</div>
+          <div class="time">⏱ ${c.range}</div>
+        </button>
+      `).join("");
+      selectClip(0);
+    }
+
+    function renderVocab() {
+      const grid = document.getElementById("vocabGrid");
+      grid.innerHTML = VOCAB.map((v, i) => `
+        <div class="v-card" onclick="onVocabClick(${i})">
+          <div class="v-word">
+            <span>${v.word}</span>
+            <span class="v-pos">${v.pos}</span>
+          </div>
+          <div class="v-def">${v.def}</div>
+          <div class="v-ex">"${v.ex}"</div>
+        </div>
+      `).join("");
+    }
+
+    function onVocabClick(i) {
+      const v = VOCAB[i];
+      speakText(`${v.word}. ${v.ex}`, 0.92);
+      addXp(5);
+      showToast(`+5 XP · ${v.word}`);
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById("quizContainer");
+      container.innerHTML = QUESTIONS.map((q, qIdx) => `
+        <div class="q-block" id="qblock-${qIdx}">
+          <div class="q-top">
+            <span class="q-badge">${q.badge}</span>
+            <button class="btn btn-primary" style="padding:6px 12px;font-size:0.82rem;" onclick="playClip(${q.clipIdx})">
+              🎧 Listen Clip ${q.clipIdx + 1}
+            </button>
+          </div>
+          <div class="q-stem">${qIdx + 1}. ${q.stem}</div>
+          <div class="opts">
+            ${q.options.map((opt, oIdx) => `
+              <button class="opt-btn" id="opt-${qIdx}-${oIdx}" onclick="checkAnswer(${qIdx}, ${oIdx})">
+                ${String.fromCharCode(65 + oIdx)}. ${opt}
+              </button>
+            `).join("")}
+          </div>
+          <div class="q-feedback" id="qfb-${qIdx}"></div>
+        </div>
+      `).join("");
+    }
+
+    function checkAnswer(qIdx, oIdx) {
+      const q = QUESTIONS[qIdx];
+      const fb = document.getElementById(`qfb-${qIdx}`);
+      const allBtns = document.querySelectorAll(`#qblock-${qIdx} .opt-btn`);
+      allBtns.forEach(b => (b.disabled = true));
+
+      if (oIdx === q.answer) {
+        document.getElementById(`opt-${qIdx}-${oIdx}`).classList.add("correct");
+        fb.style.color = "#095c40";
+        fb.textContent = "🎉 Great job! " + q.explain;
+        streak += 1;
+        document.getElementById("streakVal").textContent = streak;
+        addXp(20);
+        sfxCorrect();
+        showToast("+20 XP! Mission Clear!");
+      } else {
+        document.getElementById(`opt-${qIdx}-${oIdx}`).classList.add("wrong");
+        document.getElementById(`opt-${qIdx}-${q.answer}`).classList.add("correct");
+        fb.style.color = "#941732";
+        fb.textContent = "💡 Not quite. " + q.explain;
+        streak = 0;
+        document.getElementById("streakVal").textContent = streak;
+        sfxWrong();
+      }
+    }
+
+    function renderSim() {
+      const c = SIM_CASES[simIdx];
+      document.getElementById("simCaseTag").textContent = c.tag;
+      document.getElementById("simScenario").textContent = c.text;
+      document.getElementById("simFeedback").textContent = "";
+    }
+
+    function judgeSim(choice) {
+      const c = SIM_CASES[simIdx];
+      const fb = document.getElementById("simFeedback");
+      if (choice === c.type) {
+        fb.style.color = "#095c40";
+        fb.textContent = "✅ " + c.msg;
+        addXp(15);
+        sfxCorrect();
+        showToast("+15 XP · Safety Pro!");
+      } else {
+        fb.style.color = "#941732";
+        fb.textContent = "⚠️ Think again! " + c.msg;
+        sfxWrong();
+      }
+    }
+
+    function updateCustomSentence() {
+      const t = document.getElementById("selTopic").value;
+      const o = document.getElementById("selOutcome").value;
+      const full = `I think ${t} can help ${o}`;
+      document.getElementById("customPreview").textContent = `💬 "${full}"`;
+      return full;
+    }
+
+    document.getElementById("playClipBtn").addEventListener("click", () => playClip(currentClipIdx));
+    document.getElementById("stopClipBtn").addEventListener("click", () => {
+      stopAllAudio();
+      sfxClick();
+    });
+    document.getElementById("toggleKrBtn").addEventListener("click", () => {
+      sfxClick();
+      document.getElementById("clipKorean").classList.toggle("show");
+    });
+    document.getElementById("rateRange").addEventListener("input", (e) => {
+      document.getElementById("rateVal").textContent = `${parseFloat(e.target.value).toFixed(2)}x`;
+    });
+    document.getElementById("soundToggleBtn").addEventListener("click", () => {
+      sfxEnabled = !sfxEnabled;
+      document.getElementById("soundToggleBtn").textContent = sfxEnabled ? "🔊 SFX ON" : "🔇 SFX OFF";
+      if (sfxEnabled) sfxClick();
+    });
+    document.getElementById("bgmBtn").addEventListener("click", toggleBgm);
+    document.getElementById("nextSimBtn").addEventListener("click", () => {
+      sfxClick();
+      simIdx = (simIdx + 1) % SIM_CASES.length;
+      renderSim();
+    });
+    document.getElementById("selTopic").addEventListener("change", updateCustomSentence);
+    document.getElementById("selOutcome").addEventListener("change", updateCustomSentence);
+    document.getElementById("speakCustomBtn").addEventListener("click", () => {
+      const line = updateCustomSentence();
+      speakText(line, 0.95);
+      addXp(10);
+      showToast("+10 XP · Speaking Practice!");
+    });
+
+    renderClips();
+    renderVocab();
+    renderQuiz();
+    renderSim();
+    updateCustomSentence();
+  </script>
+</body>
+</html>
