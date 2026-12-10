@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MumWorld · 초등 영어 독해·듣기 & 퀴즈 놀이터</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Jua&family=Noto+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-cream: #fffaf2;
+      --bg-blush: #ffeef4;
+      --bg-mint: #e8fbf5;
+      --bg-sky: #eaf4ff;
+      --bg-lemon: #fff8dc;
+      --bg-lavender: #f3ecff;
+      --ink-main: #2c2a3a;
+      --ink-sub: #5f5b75;
+      --pink: #ff7eb3;
+      --mint: #2ec4b6;
+      --sky: #5ca4ff;
+      --sun: #ffb703;
+      --purple: #9b6dff;
+      --card-border: #f0e6f6;
+      --shadow-pop: 0 10px 25px rgba(138, 108, 175, 0.14);
+      --radius-xl: 28px;
+      --radius-lg: 20px;
+      --radius-pill: 999px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      color: var(--ink-main);
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 10% 12%, var(--bg-blush) 0%, transparent 38%),
+        radial-gradient(circle at 90% 15%, var(--bg-sky) 0%, transparent 40%),
+        radial-gradient(circle at 82% 85%, var(--bg-mint) 0%, transparent 42%),
+        radial-gradient(circle at 18% 88%, var(--bg-lemon) 0%, transparent 40%),
+        var(--bg-cream);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 28px 20px 72px;
+    }
+
+    /* 상단 네비게이션 배지 */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #ffffff;
+      border: 2px solid #ffd6e7;
+      border-radius: var(--radius-pill);
+      padding: 8px 18px;
+      font-family: 'Fredoka', 'Jua', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #e04f8b;
+      box-shadow: 0 6px 16px rgba(255, 126, 179, 0.16);
+    }
+
+    .nav-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--ink-main);
+      background: rgba(255, 255, 255, 0.9);
+      border: 2px solid #e9e2f5;
+      border-radius: var(--radius-pill);
+      padding: 7px 15px;
+      transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .chip:hover {
+      transform: translateY(-2px);
+      background: var(--bg-lavender);
+      border-color: var(--purple);
+    }
+
+    /* 히어로 섹션 */
+    .hero {
+      position: relative;
+      background: linear-gradient(135deg, #fff0f6 0%, #eef7ff 52%, #ebfcf6 100%);
+      border: 3px solid #ffffff;
+      border-radius: var(--radius-xl);
+      padding: 38px 28px;
+      box-shadow: var(--shadow-pop);
+      text-align: center;
+      margin-bottom: 34px;
+      overflow: hidden;
+    }
+
+    .hero::before,
+    .hero::after {
+      content: "✦";
+      position: absolute;
+      font-size: 1.8rem;
+      opacity: 0.55;
+      animation: floaty 3.2s ease-in-out infinite;
+    }
+
+    .hero::before {
+      top: 18px;
+      left: 24px;
+      color: var(--pink);
+    }
+
+    .hero::after {
+      bottom: 18px;
+      right: 26px;
+      color: var(--sky);
+      animation-delay: 1.4s;
+    }
+
+    @keyframes floaty {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-7px) rotate(12deg); }
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: var(--bg-lemon);
+      color: #9a5b00;
+      border: 2px dashed #ffd166;
+      border-radius: var(--radius-pill);
+      padding: 5px 16px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-family: 'Jua', 'Fredoka', sans-serif;
+      font-size: clamp(2rem, 4.5vw, 3rem);
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      color: #28243b;
+      margin-bottom: 12px;
+    }
+
+    h1 span.highlight-pink {
+      color: #ff5d9e;
+      text-decoration: underline wavy #ffc2dc 3px;
+      text-underline-offset: 6px;
+    }
+
+    h1 span.highlight-mint {
+      color: #169c8e;
+      text-decoration: underline wavy #9ff0e7 3px;
+      text-underline-offset: 6px;
+    }
+
+    .hero p {
+      max-width: 680px;
+      margin: 0 auto 24px;
+      font-size: 1.05rem;
+      color: var(--ink-sub);
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      background: linear-gradient(135deg, #ff7eb3, #ff9e6d);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 13px 24px;
+      border-radius: var(--radius-pill);
+      box-shadow: 0 8px 18px rgba(255, 126, 179, 0.35);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 12px 22px rgba(255, 126, 179, 0.42);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      background: #ffffff;
+      color: #3b3654;
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 13px 22px;
+      border-radius: var(--radius-pill);
+      border: 2px solid #dcd3f5;
+      transition: transform 0.18s ease, background 0.18s ease;
+    }
+
+    .btn-secondary:hover {
+      transform: translateY(-2px);
+      background: var(--bg-lavender);
+    }
+
+    /* 3가지 핵심 활동 소개 */
+    .section-title {
+      font-family: 'Jua', sans-serif;
+      font-size: 1.65rem;
+      font-weight: 400;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+      margin-bottom: 42px;
+    }
+
+    .feature-box {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      border: 2.5px solid transparent;
+      box-shadow: var(--shadow-pop);
+      transition: transform 0.2s ease;
+    }
+
+    .feature-box:hover {
+      transform: translateY(-4px);
+    }
+
+    .feature-box.read {
+      background: linear-gradient(180deg, #fff9fc 0%, #ffffff 100%);
+      border-color: #ffd6e7;
+    }
+
+    .feature-box.listen {
+      background: linear-gradient(180deg, #f2fcff 0%, #ffffff 100%);
+      border-color: #c7eaff;
+    }
+
+    .feature-box.quiz {
+      background: linear-gradient(180deg, #f3fff9 0%, #ffffff 100%);
+      border-color: #c3f5e4;
+    }
+
+    .icon-badge {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      font-size: 1.6rem;
+      margin-bottom: 12px;
+    }
+
+    .read .icon-badge { background: #ffe3ef; }
+    .listen .icon-badge { background: #dcf1ff; }
+    .quiz .icon-badge { background: #d4faee; }
+
+    .feature-box h3 {
+      font-size: 1.15rem;
+      margin-bottom: 6px;
+    }
+
+    .feature-box p {
+      font-size: 0.95rem;
+      color: var(--ink-sub);
+    }
+
+    /* 필터 바 + 읽기 자료 카드 목록 */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .filter-btn {
+      cursor: pointer;
+      border: 2px solid #e6def5;
+      background: #ffffff;
+      color: var(--ink-main);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      transition: all 0.16s ease;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: #ff7eb3;
+      border-color: #ff7eb3;
+      color: #ffffff;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
+    }
+
+    .story-card {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      border: 2.5px solid #f1e9fa;
+      box-shadow: var(--shadow-pop);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .story-card:hover {
+      transform: translateY(-5px);
+      border-color: #ffb3d4;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .badge-level {
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-lavender);
+      color: #6c3ce9;
+    }
+
+    .badge-type {
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-lemon);
+      color: #965a00;
+    }
+
+    .story-card h3 {
+      font-size: 1.22rem;
+      margin-bottom: 8px;
+      color: #28243b;
+    }
+
+    .story-card p {
+      font-size: 0.94rem;
+      color: var(--ink-sub);
+    }
+
+    .card-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 11px 16px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #a8e6cf, #80d8ff);
+      color: #1c2b36;
+      transition: transform 0.16s ease, filter 0.16s ease;
+    }
+
+    .card-link:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.03);
+    }
+
+    footer {
+      margin-top: 52px;
+      text-align: center;
+      font-size: 0.9rem;
+      color: var(--ink-sub);
+      padding-top: 20px;
+      border-top: 2px dashed #eadff7;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand-pill">🌈 MumWorld English</div>
+      <nav class="nav-chips" aria-label="주요 메뉴">
+        <a class="chip" href="#activities">활동 안내</a>
+        <a class="chip" href="#library">읽기 자료 고르기</a>
+        <a class="chip" href="index.html">🏠 홈</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero-tag">✨ 초등 영어 독해 · 듣기 · 문제 풀이 공간 ✨</div>
+      <h1>
+        재미있게 <span class="highlight-pink">읽고 듣고</span>,<br />
+        팡팡 풀며 자라는 <span class="highlight-mint">영어 놀이터</span>!
+      </h1>
+      <p>
+        <strong>MumWorld</strong>는 초등학생이 짧은 영어 이야기를 <strong>직접 읽고(Reading)</strong>,
+        원어민 발음으로 <strong>소리 내어 들으며(Listening)</strong>, 재미있는 <strong>확인 문제(Quiz)</strong>로
+        이해를 쏙쏙 완성하는 따뜻한 파스텔 영어 학습 공간입니다.
+      </p>
+      <div class="cta-row">
+        <a class="btn-primary" href="#library">📖 오늘의 읽기 자료 고르기</a>
+        <a class="btn-secondary" href="#activities">🎧 독해·듣기·퀴즈 방식 보기</a>
+      </div>
+    </section>
+
+    <section id="activities">
+      <h2 class="section-title">🎈 이곳에서는 무엇을 할 수 있나요?</h2>
+      <div class="features-grid">
+        <div class="feature-box read">
+          <div class="icon-badge">📚</div>
+          <h3>1. 알록달록 영어 독해</h3>
+          <p>초등 눈높이에 맞춘 짧은 동화와 생활 이야기로 문장 구조와 핵심 단어를 부담 없이 읽어요.</p>
+        </div>
+        <div class="feature-box listen">
+          <div class="icon-badge">🎧</div>
+          <h3>2. 귀에 쏙쏙 영어 듣기</h3>
+          <p>소리를 들으며 눈으로 함께 따라 읽고, 말하기·듣기 감각을 자연스럽게 키워요.</p>
+        </div>
+        <div class="feature-box quiz">
+          <div class="icon-badge">🧩</div>
+          <h3>3. 쏙쏙 이해 확인 문제</h3>
+          <p>읽고 들은 내용을 OX·객관식·단어 퀴즈로 바로 풀어보며 내 실력을 확인해요.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="library">
+      <h2 class="section-title">🍓 읽기 자료 선택하기</h2>
+      <div class="filter-bar" role="group" aria-label="난이도 필터">
+        <button class="filter-btn active" data-filter="all">전체 보기</button>
+        <button class="filter-btn" data-filter="초등 저학년">🌼 초등 저학년</button>
+        <button class="filter-btn" data-filter="초등 고학년">🚀 초등 고학년</button>
+      </div>
+
+      <div class="cards-grid">
+        <!-- 새 글을 추가할 때 아래 article 카드 블록만 복사해서 늘리면 됩니다 -->
+        <article class="story-card" data-level="초등 저학년">
+          <div>
+            <div class="card-top">
+              <span class="badge-level">🌼 초등 저학년</span>
+              <span class="badge-type">독해 · 듣기 · 퀴즈</span>
+            </div>
+            <h3>01. Mia’s Rainbow Backpack</h3>
+            <p>새 학기 첫날, 무지개색 가방을 멘 미아의 즐거운 등교 이야기! 쉬운 단어와 3문항 퀴즈가 들어 있어요.</p>
+          </div>
+          <a class="card-link" href="readings/sample-story.html">읽기 · 듣기 · 문제 풀러 가기 →</a>
+        </article>
+
+        <article class="story-card" data-level="초등 저학년">
+          <div>
+            <div class="card-top">
+              <span class="badge-level">🌼 초등 저학년</span>
+              <span class="badge-type">준비 중</span>
+            </div>
+            <h3>02. Sunny the Little Puppy</h3>
+            <p>장난꾸러기 강아지 써니와 함께하는 하루 일과 이야기. 곧 오디오와 퀴즈가 열려요!</p>
+          </div>
+          <a class="card-link" href="readings/sample-story.html">미리보기 열기 →</a>
+        </article>
+
+        <article class="story-card" data-level="초등 고학년">
+          <div>
+            <div class="card-top">
+              <span class="badge-level">🚀 초등 고학년</span>
+              <span class="badge-type">준비 중</span>
+            </div>
+            <h3>03. Secret of the Treehouse</h3>
+            <p>나무 위의 작은 아지트에서 찾은 비밀 지도! 조금 더 길어진 문장으로 독해와 문제 풀이에 도전해 보세요.</p>
+          </div>
+          <a class="card-link" href="readings/sample-story.html">미리보기 열기 →</a>
+        </article>
+      </div>
+    </section>
+
+    <footer>
+      💖 <strong>MumWorld</strong> · 초등 영어 독해·듣기 & 문제 풀이 아카이브 — 언제든 상단·하단의 <strong>홈</strong> 버튼으로 돌아오세요.
+    </footer>
+  </div>
+
+  <script>
+    const buttons = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.story-card');
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        buttons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const level = btn.dataset.filter;
+
+        cards.forEach((card) => {
+          const match = level === 'all' || card.dataset.level === level;
+          card.style.display = match ? 'flex' : 'none';
+        });
+      });
+    });
+  </script>
+</body>
+</html>
