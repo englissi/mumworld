@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Private Life Behind the Public Icon: Stephen Hawking · MumWorld News</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📰</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --paper: #ffffff;
+      --paper-tint: #fbf9f5;
+      --ink: #18181b;
+      --ink-sub: #4b4b55;
+      --muted: #71717a;
+      --accent: #1e3a5f;
+      --accent-soft: #eef4fa;
+      --gold: #9a6700;
+      --gold-bg: #fef9ec;
+      --ok: #166534;
+      --ok-bg: #dcfce7;
+      --bad: #991b1b;
+      --bad-bg: #fee2e2;
+      --border: #e4e0d8;
+      --shadow: 0 10px 30px rgba(24, 24, 27, 0.06);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Plus Jakarta Sans", "Noto Sans KR", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.7;
+      padding: 24px 16px 84px;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    /* Top Bar */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+      position: sticky;
+      top: 12px;
+      z-index: 40;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .back-link {
+      text-decoration: none;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid #c9dcef;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .back-link:hover {
+      background: #e1eef9;
+    }
+
+    .edition-label {
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: var(--gold-bg);
+      border: 1px solid #f0dfa8;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .score-strip {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .score-pill {
+      background: var(--paper-tint);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    /* Masthead / Article Header */
+    .masthead {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-top: 5px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 32px 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .kicker {
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-family: "Newsreader", "Noto Sans KR", Georgia, serif;
+      font-size: clamp(1.85rem, 4vw, 2.7rem);
+      line-height: 1.2;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 12px;
+    }
+
+    .deck {
+      font-size: 1.04rem;
+      color: var(--ink-sub);
+      margin-bottom: 14px;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .meta-row a {
+      color: var(--accent);
+      font-weight: 700;
+      text-decoration: underline;
+    }
+
+    /* Cards & Sections */
+    .card {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .sec-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sec-title {
+      font-family: "Newsreader", "Noto Sans KR", Georgia, serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .sec-desc {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .btn {
+      border: 1px solid transparent;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 700;
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 0.88rem;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: #152b47;
+    }
+
+    .btn-outline {
+      background: var(--paper);
+      color: var(--ink);
+      border-color: var(--border);
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      background: var(--paper-tint);
+      border-color: #c7c2b8;
+    }
+
+    .btn-gold {
+      background: var(--gold-bg);
+      color: var(--gold);
+      border-color: #e6cf8b;
+    }
+
+    /* Long Reading Passages */
+    .passage-block {
+      background: var(--paper-tint);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    .passage-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .part-tag {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .passage-en {
+      font-family: "Newsreader", "Noto Sans KR", Georgia, serif;
+      font-size: 1.12rem;
+      line-height: 1.82;
+      color: var(--ink);
+    }
+
+    .passage-en p + p {
+      margin-top: 12px;
+    }
+
+    .passage-kr {
+      display: none;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed #d5cfc4;
+      font-size: 0.94rem;
+      line-height: 1.75;
+      color: var(--ink-sub);
+    }
+
+    .passage-kr.show {
+      display: block;
+    }
+
+    .passage-kr p + p {
+      margin-top: 8px;
+    }
+
+    /* Questions (Comprehension + Grammar) */
+    .q-item {
+      background: var(--paper-tint);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .q-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .q-type {
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .q-type.grammar {
+      background: var(--gold-bg);
+      color: var(--gold);
+      border: 1px solid #ead598;
+    }
+
+    .q-text {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 12px;
+    }
+
+    .choices {
+      display: grid;
+      gap: 8px;
+    }
+
+    .choice-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--paper);
+      border: 1px solid #d4cfc5;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-family: inherit;
+      font-size: 0.93rem;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .choice-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .choice-btn.right {
+      background: var(--ok-bg);
+      border-color: #22c55e;
+      color: var(--ok);
+      font-weight: 700;
+    }
+
+    .choice-btn.wrong {
+      background: var(--bad-bg);
+      border-color: #ef4444;
+      color: var(--bad);
+    }
+
+    .q-explain {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--paper);
+      border: 1px solid var(--border);
+      font-size: 0.89rem;
+      color: var(--ink-sub);
+    }
+
+    .q-explain.show {
+      display: block;
+    }
+
+    /* Paragraph Ordering Game */
+    .order-list {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .order-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--paper-tint);
+      border: 1px solid #d4cfc5;
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .order-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .order-num {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.84rem;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      margin-top: 2px;
+    }
+
+    .order-text {
+      font-size: 0.95rem;
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .order-btns {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .mini-btn {
+      background: var(--paper);
+      border: 1px solid #cbc5ba;
+      border-radius: 7px;
+      padding: 3px 9px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .mini-btn:hover:not(:disabled) {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .feedback-banner {
+      display: none;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      margin-top: 10px;
+    }
+
+    .feedback-banner.show {
+      display: block;
+    }
+
+    .feedback-banner.ok {
+      background: var(--ok-bg);
+      color: var(--ok);
+      border: 1px solid #86efac;
+    }
+
+    .feedback-banner.bad {
+      background: var(--bad-bg);
+      color: var(--bad);
+      border: 1px solid #fca5a5;
+    }
+
+    /* Story Builder + Korean Translation */
+    .builder-box {
+      background: var(--paper-tint);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+
+    .story-template {
+      font-family: "Newsreader", "Noto Sans KR", Georgia, serif;
+      font-size: 1.12rem;
+      line-height: 2.05;
+      color: var(--ink);
+    }
+
+    select.inline-select {
+      font-family: "Plus Jakarta Sans", "Noto Sans KR", sans-serif;
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--paper);
+      border: 1.5px solid var(--accent);
+      border-radius: 8px;
+      padding: 3px 8px;
+      margin: 0 3px;
+      cursor: pointer;
+    }
+
+    .builder-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .completed-panel {
+      display: none;
+      margin-top: 18px;
+      background: var(--paper);
+      border: 1px solid #cfd8e3;
+      border-radius: 14px;
+      padding: 20px;
+    }
+
+    .completed-panel.show {
+      display: block;
+    }
+
+    .completed-panel h3 {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .completed-en {
+      font-family: "Newsreader", "Noto Sans KR", Georgia, serif;
+      font-size: 1.12rem;
+      line-height: 1.85;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+
+    .completed-kr-wrap {
+      padding-top: 14px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .completed-kr-title {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .completed-kr {
+      font-size: 0.96rem;
+      line-height: 1.8;
+      color: var(--ink-sub);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--ink);
+      color: #ffffff;
+      padding: 11px 16px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      opacity: 0;
+      transform: translateY(16px);
+      transition: all 0.22s ease;
+      pointer-events: none;
+      z-index: 60;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand-group">
+        <a class="back-link" href="../index.html">← MumWorld 홈</a>
+        <span class="edition-label">Adult English News · Issue 01</span>
+      </div>
+      <div class="score-strip">
+        <span class="score-pill">Score: <strong id="scoreVal">0</strong> pts</span>
+        <button class="btn btn-outline" id="stopAudioBtn">⏹ Stop Audio</button>
+      </div>
+    </header>
+
+    <article class="masthead">
+      <div class="kicker">Science &amp; Biography · Deep Reading</div>
+      <h1>A New Biography Reveals the Private Life of Stephen Hawking</h1>
+      <p class="deck">
+        Beyond cosmic equations and global celebrity lay a fiercely human life shaped by severe physical limits, sharp wit, complex relationships, and enduring intellectual ambition.
+      </p>
+      <div class="meta-row">
+        <span>Topic: Biography, Science &amp; Human Resilience</span>
+        <span>
+          Source: <a href="https://www.scientificamerican.com/podcast/episode/a-new-biography-reveals-the-private-life-of-stephen-hawking/" target="_blank" rel="noopener noreferrer">Scientific American · Science Quickly</a>
+        </span>
+      </div>
+    </article>
+
+    <!-- 1. Extended Reading Passages -->
+    <section class="card" id="reading-section">
+      <div class="sec-header">
+        <div>
+          <h2 class="sec-title">1. Feature Reading Passages</h2>
+          <p class="sec-desc">세 개의 심화 지문을 읽고 오디오 청취 및 한글 번역을 활용해 보세요.</p>
+        </div>
+        <button class="btn btn-gold" id="toggleAllKrBtn">🇰🇷 전체 한글 번역 보기</button>
+      </div>
+
+      <div class="passage-block">
+        <div class="passage-top">
+          <span class="part-tag">Part I · The Public Myth vs. The Lived Reality</span>
+          <div>
+            <button class="btn btn-primary" id="listenPart0">🔊 Listen Part I</button>
+            <button class="btn btn-outline" id="krPart0">번역</button>
+          </div>
+        </div>
+        <div class="passage-en">
+          <p>
+            To millions around the world, Stephen Hawking became an almost mythic figure—a solitary genius peering into black holes and the origins of time while speaking through a synthesized voice. Yet public icons rarely resemble the full human beings behind them. When a biography looks closely at Hawking’s private life, it moves past inspirational clichés to examine how an extraordinary mind operated inside an increasingly fragile body.
+          </p>
+          <p>
+            Diagnosed early in his adult life with motor neuron disease, Hawking faced prognosis timelines that he defied for decades. Rather than turning his condition into a tidy moral fable, biographers who examine his personal archives and interviews uncover a man driven by stubbornness, ambition, and a refusal to let physical decline dictate the boundaries of his work or personality.
+          </p>
+        </div>
+        <div class="passage-kr" id="krBox0">
+          <p>
+            전 세계 수백만 명에게 스티븐 호킹은 합성 음성으로 말하면서도 블랙홀과 시간의 기원을 들여다보는 거의 신화적인 인물이었습니다. 그러나 대중적 아이콘이 그 뒤에 있는 온전한 인간과 닮은 경우는 드뭅니다. 전기가 호킹의 사적 삶을 면밀히 들여다볼 때, 그것은 상투적인 감동 서사를 넘어 비상한 지성이 점점 약해지는 육체 안에서 어떻게 작동했는지를 살펴봅니다.
+          </p>
+          <p>
+            성인기 초기에 운동신경질환 진단을 받은 호킹은 수십 년 동안 예후 판정의 시간표를 거슬렀습니다. 자신의 상태를 깔끔한 교훈 우화로만 가두기보다, 개인 기록과 인터뷰를 살피는 전기 작가들은 고집과 야망, 그리고 신체적 쇠퇴가 자신의 작업이나 성품의 한계를 결정하도록 두지 않으려 했던 인물을 드러냅니다.
+          </p>
+        </div>
+      </div>
+
+      <div class="passage-block">
+        <div class="passage-top">
+          <span class="part-tag">Part II · Wit, Friction, and Domestic Complexity</span>
+          <div>
+            <button class="btn btn-primary" id="listenPart1">🔊 Listen Part II</button>
+            <button class="btn btn-outline" id="krPart1">번역</button>
+          </div>
+        </div>
+        <div class="passage-en">
+          <p>
+            A closer look at Hawking’s domestic world also complicates neat assumptions about genius and saintliness. Those who knew him closely describe dry, sometimes cutting humor alongside demanding expectations—both of himself and of the people around him. Caring for someone with severe, progressive disability requires immense emotional and practical labor, placing strains on family life that are easy to overlook from afar.
+          </p>
+          <p>
+            Far from living as a detached abstraction, Hawking remained deeply entangled in everyday realities: travel logistics, caregiving routines, shifting friendships, and personal tensions. Understanding those pressures does not diminish his scientific achievements; instead, it makes his persistence—and the support networks that sustained it—far more intelligible.
+          </p>
+        </div>
+        <div class="passage-kr" id="krBox1">
+          <p>
+            호킹의 가정생활을 가까이서 살펴보면 천재성이나 성인군자상에 대한 단순한 가정도 복잡해집니다. 그를 가까이서 알던 사람들은 건조하고 때로는 날카로운 유머와 더불어, 자기 자신과 주변 사람들 모두에게 품었던 높은 기대를 함께 묘사합니다. 심각하고 진행성인 장애를 지닌 사람을 돌보는 일에는 막대한 정서적·실무적 노동이 따르며, 이는 멀리서는 놓치기 쉬운 가정생활의 긴장을 낳습니다.
+          </p>
+          <p>
+            현실에서 동떨어진 추상적 존재로 살기는커녕, 호킹은 이동 계획, 돌봄 루틴, 변화하는 우정, 개인적 갈등 같은 일상적 현실 속에 깊이 얽혀 있었습니다. 그러한 압박을 이해한다고 해서 그의 과학적 업적이 작아지는 것은 아니며, 오히려 그의 끈기와 그것을 지탱했던 돌봄·관계망을 훨씬 더 설득력 있게 이해하게 해 줍니다.
+          </p>
+        </div>
+      </div>
+
+      <div class="passage-block">
+        <div class="passage-top">
+          <span class="part-tag">Part III · Why Intimate Biography Matters</span>
+          <div>
+            <button class="btn btn-primary" id="listenPart2">🔊 Listen Part III</button>
+            <button class="btn btn-outline" id="krPart2">번역</button>
+          </div>
+        </div>
+        <div class="passage-en">
+          <p>
+            Why, then, do readers gravitate toward biographies that expose private vulnerabilities rather than preserving a polished monument? Because real lives are textured, contradictory, and relational. When we see how a thinker navigates grief, limitation, and ambition simultaneously, science stops looking like magic performed by distant gods and begins to look like rigorous human effort.
+          </p>
+          <p>
+            In the end, a candid biography invites readers to hold two truths at once: that Hawking’s contributions to theoretical physics were genuinely groundbreaking, and that his life behind closed doors was marked by ordinary human flaws as well as extraordinary resolve.
+          </p>
+        </div>
+        <div class="passage-kr" id="krBox2">
+          <p>
+            그렇다면 독자들이 매끈한 기념비를 그대로 두기보다 사적인 취약성을 드러내는 전기에 끌리는 이유는 무엇일까요? 실제 삶은 입체적이고 모순적이며 관계 속에서 이루어지기 때문입니다. 한 사상가가 상실과 한계, 야망을 동시에 헤쳐 나가는 모습을 볼 때, 과학은 먼 신들이 부리는 마술이 아니라 치열한 인간의 노력으로 다가옵니다.
+          </p>
+          <p>
+            결국 솔직한 전기는 독자들이 두 가지 진실을 동시에 품도록 이끕니다. 곧 이론물리학에 대한 호킹의 기여가 진정으로 선구적이었으며, 그의 문밖과 문안의 삶에는 비범한 결의뿐 아니라 평범한 인간의 결점 또한 새겨져 있었다는 점입니다.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Deep Reading & Grammar Questions -->
+    <section class="card" id="quiz-section">
+      <div class="sec-header">
+        <div>
+          <h2 class="sec-title">2. Comprehension &amp; Grammar Analysis</h2>
+          <p class="sec-desc">지문 추론·요지 파악 문제와 성인 영자신문 독해에 필수적인 어법 문항을 풀어 보세요.</p>
+        </div>
+      </div>
+      <div id="quizList"></div>
+    </section>
+
+    <!-- 3. Paragraph Ordering Game -->
+    <section class="card" id="order-section">
+      <div class="sec-header">
+        <div>
+          <h2 class="sec-title">3. Logic &amp; Paragraph Ordering Game</h2>
+          <p class="sec-desc">뒤섞인 요약 문단 4개를 위·아래 버튼으로 옮겨 자연스러운 논리 흐름(1 → 4)으로 맞춰 보세요.</p>
+        </div>
+        <div>
+          <button class="btn btn-outline" id="shuffleOrderBtn">🔀 Shuffle</button>
+          <button class="btn btn-primary" id="checkOrderBtn">Check Order</button>
+        </div>
+      </div>
+      <div class="order-list" id="orderList"></div>
+      <div class="feedback-banner" id="orderFeedback"></div>
+    </section>
+
+    <!-- 4. Dropdown Story Builder + Korean Translation -->
+    <section class="card" id="builder-section">
+      <div class="sec-header">
+        <div>
+          <h2 class="sec-title">4. Dropdown Story Builder &amp; Korean Translation</h2>
+          <p class="sec-desc">드롭다운 선택지로 나만의 영어 요약 스토리를 완성하면, 완성된 영문과 한글 번역이 함께 표시됩니다.</p>
+        </div>
+      </div>
+
+      <div class="builder-box">
+        <div class="story-template">
+          A new biography of Stephen Hawking shows that a famous scientist is also a complex person facing
+          <select class="inline-select" id="slot1" data-kr-en="severe physical limits">
+            <option value="severe physical limits" data-kr="심각한 신체적 한계">severe physical limits</option>
+            <option value="endless free time" data-kr="끝없는 여가 시간">endless free time</option>
+            <option value="simple daily routines" data-kr="단순한 일상 루틴">simple daily routines</option>
+          </select>.
+          Behind his public fame, close accounts highlight
+          <select class="inline-select" id="slot2" data-kr-en="sharp humor and family tensions">
+            <option value="sharp humor and family tensions" data-kr="날카로운 유머와 가정 내 긴장">sharp humor and family tensions</option>
+            <option value="a life without any conflict" data-kr="갈등이 전혀 없는 삶">a life without any conflict</option>
+            <option value="complete isolation from people" data-kr="사람들과의 완전한 고립">complete isolation from people</option>
+          </select>.
+          Rather than hiding human flaws, honest writing helps readers
+          <select class="inline-select" id="slot3" data-kr-en="see science as human effort">
+            <option value="see science as human effort" data-kr="과학을 인간의 노력으로 바라보다">see science as human effort</option>
+            <option value="ignore historical facts" data-kr="역사적 사실을 무시하다">ignore historical facts</option>
+            <option value="treat formulas as magic tricks" data-kr="공식을 마술처럼 여기다">treat formulas as magic tricks</option>
+          </select>,
+          which ultimately makes his breakthroughs
+          <select class="inline-select" id="slot4" data-kr-en="feel more grounded and real">
+            <option value="feel more grounded and real" data-kr="더 현실감 있고 깊이 있게 느껴지다">feel more grounded and real</option>
+            <option value="harder to care about" data-kr="관심을 갖기 더 어렵게 만들다">harder to care about</option>
+            <option value="less connected to real life" data-kr="실제 삶과 덜 연결되게 만들다">less connected to real life</option>
+          </select>.
+        </div>
+
+        <div class="builder-actions">
+          <button class="btn btn-primary" id="buildStoryBtn">✨ Complete Story &amp; Translate</button>
+          <button class="btn btn-outline" id="readBuiltBtn">🔊 Read Completed English</button>
+          <button class="btn btn-gold" id="toggleBuiltKrBtn">🇰🇷 번역 숨기기/보이기</button>
+        </div>
+
+        <div class="completed-panel" id="completedPanel">
+          <h3>Completed English Story</h3>
+          <div class="completed-en" id="completedEn"></div>
+          <div class="completed-kr-wrap" id="completedKrWrap">
+            <div class="completed-kr-title">완성된 스토리 한글 번역</div>
+            <div class="completed-kr" id="completedKr"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const PASSAGES = [
+      `To millions around the world, Stephen Hawking became an almost mythic figure—a solitary genius peering into black holes and the origins of time while speaking through a synthesized voice. Yet public icons rarely resemble the full human beings behind them. When a biography looks closely at Hawking’s private life, it moves past inspirational clichés to examine how an extraordinary mind operated inside an increasingly fragile body. Diagnosed early in his adult life with motor neuron disease, Hawking faced prognosis timelines that he defied for decades. Rather than turning his condition into a tidy moral fable, biographers who examine his personal archives and interviews uncover a man driven by stubbornness, ambition, and a refusal to let physical decline dictate the boundaries of his work or personality.`,
+      `A closer look at Hawking’s domestic world also complicates neat assumptions about genius and saintliness. Those who knew him closely describe dry, sometimes cutting humor alongside demanding expectations—both of himself and of the people around him. Caring for someone with severe, progressive disability requires immense emotional and practical labor, placing strains on family life that are easy to overlook from afar. Far from living as a detached abstraction, Hawking remained deeply entangled in everyday realities: travel logistics, caregiving routines, shifting friendships, and personal tensions. Understanding those pressures does not diminish his scientific achievements; instead, it makes his persistence—and the support networks that sustained it—far more intelligible.`,
+      `Why, then, do readers gravitate toward biographies that expose private vulnerabilities rather than preserving a polished monument? Because real lives are textured, contradictory, and relational. When we see how a thinker navigates grief, limitation, and ambition simultaneously, science stops looking like magic performed by distant gods and begins to look like rigorous human effort. In the end, a candid biography invites readers to hold two truths at once: that Hawking’s contributions to theoretical physics were genuinely groundbreaking, and that his life behind closed doors was marked by ordinary human flaws as well as extraordinary resolve.`
+    ];
+
+    const QUESTIONS = [
+      {
+        type: "Reading · Inference",
+        grammar: false,
+        stem: "1. What does the passage imply about 'inspirational clichés' in biographies of famous figures?",
+        options: [
+          "They often oversimplify complex realities and human strains behind a public image.",
+          "They are the only accurate way to describe scientists with disabilities.",
+          "They prove that personal archives are unnecessary for understanding a life."
+        ],
+        answer: 0,
+        explain: "Part I notes that moving past inspirational clichés allows biographers to see how a complex human life and demanding realities operated behind a mythic public icon."
+      },
+      {
+        type: "Grammar · Participle Clause",
+        grammar: true,
+        stem: "2. Which choice best completes the sentence grammatically in context? '____ with motor neuron disease in early adulthood, Hawking continued his research for decades.'",
+        options: [
+          "Diagnosing",
+          "Diagnosed",
+          "To diagnose"
+        ],
+        answer: 1,
+        explain: "주어 Hawking이 진단을 받은 수동 관계이므로 과거분사 구문 'Diagnosed with...'이 자연스럽습니다."
+      },
+      {
+        type: "Reading · Detail & Nuance",
+        grammar: false,
+        stem: "3. According to Part II, how does examining domestic and caregiving pressures affect our view of Hawking?",
+        options: [
+          "It shows that his theoretical physics ideas were less original than thought.",
+          "It makes his persistence and supporting relationships easier to understand without shrinking his achievements.",
+          "It suggests that family tensions prevented him from ever publishing again."
+        ],
+        answer: 1,
+        explain: "Part II explicitly states that understanding caregiving and domestic pressures does not diminish his achievements, but makes his persistence and support networks more intelligible."
+      },
+      {
+        type: "Grammar · Relative Clause / Parallelism",
+        grammar: true,
+        stem: "4. Choose the grammatically accurate option: 'Biographers ____ examine personal letters and interviews often discover unexpected tensions.'",
+        options: [
+          "whom",
+          "who",
+          "which"
+        ],
+        answer: 1,
+        explain: "선행사 Biographers(사람)를 수식하면서 뒤 절 examine의 주어 역할을 하는 주격 관계대명사 who가 와야 합니다."
+      },
+      {
+        type: "Reading · Author's Purpose",
+        grammar: false,
+        stem: "5. Why does Part III contrast 'a polished monument' with 'a candid biography'?",
+        options: [
+          "To argue that flaws are more important than scientific discoveries",
+          "To show that acknowledging human vulnerability makes science feel like real human work rather than distant magic",
+          "To criticize readers who admire theoretical physicists"
+        ],
+        answer: 1,
+        explain: "Part III explains that seeing vulnerability, tension, and ambition together shifts science from distant 'magic' to rigorous human effort while holding both truths together."
+      }
+    ];
+
+    const ORDER_ITEMS = [
+      {
+        id: "p1",
+        correctRank: 1,
+        text: "A public icon of cosmic genius often hides the everyday realities and early medical challenges of the real person."
+      },
+      {
+        id: "p2",
+        correctRank: 2,
+        text: "Close accounts reveal dry wit, high expectations, and the heavy caregiving and family pressures behind the scenes."
+      },
+      {
+        id: "p3",
+        correctRank: 3,
+        text: "Seeing how personal limitations and ambition interact helps readers view science as human effort rather than distant magic."
+      },
+      {
+        id: "p4",
+        correctRank: 4,
+        text: "Ultimately, a candid portrait lets readers appreciate both groundbreaking physics and ordinary human complexity."
+      }
+    ];
+
+    let score = 0;
+    let currentOrder = [];
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 2200);
+    }
+
+    function addScore(pts) {
+      score += pts;
+      document.getElementById("scoreVal").textContent = score;
+    }
+
+    function stopAudio() {
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+    }
+
+    function pickEnVoice() {
+      if (!("speechSynthesis" in window)) return null;
+      const voices = window.speechSynthesis.getVoices() || [];
+      const en = voices.filter((v) => /^en(-|_|$)/i.test(v.lang));
+      if (!en.length) return null;
+      return (
+        en.find((v) => /natural|online|google/i.test(v.name) && /us|uk|gb|american/i.test(v.name + v.lang)) ||
+        en.find((v) => /natural|online|google/i.test(v.name)) ||
+        en[0]
+      );
+    }
+
+    function speak(text) {
+      stopAudio();
+      if (!("speechSynthesis" in window)) {
+        showToast("이 브라우저는 음성 읽기를 지원하지 않습니다.");
+        return;
+      }
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = "en-US";
+      u.rate = 0.96;
+      const voice = pickEnVoice();
+      if (voice) u.voice = voice;
+      window.speechSynthesis.speak(u);
+      showToast("🔊 영어 지문 재생 중...");
+    }
+
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.onvoiceschanged = () => pickEnVoice();
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById("quizList");
+      container.innerHTML = QUESTIONS.map((q, qIdx) => `
+        <div class="q-item" id="qitem-${qIdx}">
+          <div class="q-meta">
+            <span class="q-type ${q.grammar ? "grammar" : ""}">${q.type}</span>
+          </div>
+          <div class="q-text">${q.stem}</div>
+          <div class="choices">
+            ${q.options.map((opt, cIdx) => `
+              <button class="choice-btn" id="cbtn-${qIdx}-${cIdx}">
+                ${String.fromCharCode(65 + cIdx)}. ${opt}
+              </button>
+            `).join("")}
+          </div>
+          <div class="q-explain" id="qexp-${qIdx}">${q.explain}</div>
+        </div>
+      `).join("");
+
+      QUESTIONS.forEach((q, qIdx) => {
+        q.options.forEach((_, cIdx) => {
+          document.getElementById(`cbtn-${qIdx}-${cIdx}`).addEventListener("click", () => {
+            const btns = document.querySelectorAll(`#qitem-${qIdx} .choice-btn`);
+            btns.forEach((b) => (b.disabled = true));
+            const exp = document.getElementById(`qexp-${qIdx}`);
+            exp.classList.add("show");
+            if (cIdx === q.answer) {
+              document.getElementById(`cbtn-${qIdx}-${cIdx}`).classList.add("right");
+              addScore(15);
+              showToast("정답입니다! (+15 pts)");
+            } else {
+              document.getElementById(`cbtn-${qIdx}-${cIdx}`).classList.add("wrong");
+              document.getElementById(`cbtn-${qIdx}-${q.answer}`).classList.add("right");
+              showToast("해설을 확인해 보세요.");
+            }
+          });
+        });
+      });
+    }
+
+    function initOrder(shuffled = true) {
+      currentOrder = [...ORDER_ITEMS];
+      if (shuffled) {
+        currentOrder = [ORDER_ITEMS[2], ORDER_ITEMS[0], ORDER_ITEMS[3], ORDER_ITEMS[1]];
+      }
+      renderOrder();
+      const fb = document.getElementById("orderFeedback");
+      fb.className = "feedback-banner";
+      fb.textContent = "";
+    }
+
+    function moveOrder(idx, dir) {
+      const target = idx + dir;
+      if (target < 0 || target >= currentOrder.length) return;
+      const temp = currentOrder[idx];
+      currentOrder[idx] = currentOrder[target];
+      currentOrder[target] = temp;
+      renderOrder();
+    }
+
+    function renderOrder() {
+      const list = document.getElementById("orderList");
+      list.innerHTML = currentOrder.map((item, idx) => `
+        <div class="order-card">
+          <div class="order-left">
+            <span class="order-num">${idx + 1}</span>
+            <span class="order-text">${item.text}</span>
+          </div>
+          <div class="order-btns">
+            <button class="mini-btn" id="up-${idx}" ${idx === 0 ? "disabled" : ""}>▲</button>
+            <button class="mini-btn" id="dn-${idx}" ${idx === currentOrder.length - 1 ? "disabled" : ""}>▼</button>
+          </div>
+        </div>
+      `).join("");
+
+      currentOrder.forEach((_, idx) => {
+        document.getElementById(`up-${idx}`).addEventListener("click", () => moveOrder(idx, -1));
+        document.getElementById(`dn-${idx}`).addEventListener("click", () => moveOrder(idx, 1));
+      });
+    }
+
+    function checkOrder() {
+      const isRight = currentOrder.every((item, idx) => item.correctRank === idx + 1);
+      const fb = document.getElementById("orderFeedback");
+      fb.classList.add("show");
+      if (isRight) {
+        fb.className = "feedback-banner show ok";
+        fb.textContent = "완벽한 순서입니다! 공적 이미지 → 내면·돌봄 현실 → 인간적 과학관 → 두 진실의 공존 순으로 자연스럽게 이어집니다. (+20 pts)";
+        addScore(20);
+        showToast("순서 맞추기 성공! (+20 pts)");
+      } else {
+        fb.className = "feedback-banner show bad";
+        fb.textContent = "아직 순서가 조금 어색합니다. 각 문단이 도입·일상/돌봄·과학관·결론 중 어디에 해당하는지 다시 맞춰 보세요.";
+      }
+    }
+
+    function getCompletedStoryData() {
+      const s1 = document.getElementById("slot1");
+      const s2 = document.getElementById("slot2");
+      const s3 = document.getElementById("slot3");
+      const s4 = document.getElementById("slot4");
+
+      const v1 = s1.value;
+      const v2 = s2.value;
+      const v3 = s3.value;
+      const v4 = s4.value;
+
+      const k1 = s1.selectedOptions[0].dataset.kr;
+      const k2 = s2.selectedOptions[0].dataset.kr;
+      const k3 = s3.selectedOptions[0].dataset.kr;
+      const k4 = s4.selectedOptions[0].dataset.kr;
+
+      const enText = `A new biography of Stephen Hawking shows that a famous scientist is also a complex person facing ${v1}. Behind his public fame, close accounts highlight ${v2}. Rather than hiding human flaws, honest writing helps readers ${v3}, which ultimately makes his breakthroughs ${v4}.`;
+
+      const krText = `스티븐 호킹에 관한 새로운 전기는 유명한 과학자 역시 ${k1}에 직면한 복합적인 인물임을 보여줍니다. 그의 대중적 명성 뒤에서 가까운 기록들은 ${k2}을(를) 조명합니다. 인간의 결점을 감추기보다 솔직한 글쓰기는 독자들이 ${k3}도록 돕고, 궁극적으로 그의 획기적 업적이 ${k4} 만듭니다.`;
+
+      return { enText, krText };
+    }
+
+    function renderCompletedStory(showPanel = true) {
+      const { enText, krText } = getCompletedStoryData();
+      document.getElementById("completedEn").textContent = enText;
+      document.getElementById("completedKr").textContent = krText;
+      if (showPanel) {
+        document.getElementById("completedPanel").classList.add("show");
+        document.getElementById("completedKrWrap").style.display = "block";
+      }
+      return enText;
+    }
+
+    /* Events */
+    document.getElementById("stopAudioBtn").addEventListener("click", () => {
+      stopAudio();
+      showToast("음성 재생을 멈췄습니다.");
+    });
+
+    document.getElementById("toggleAllKrBtn").addEventListener("click", () => {
+      const boxes = [0, 1, 2].map((i) => document.getElementById(`krBox${i}`));
+      const anyHidden = boxes.some((b) => !b.classList.contains("show"));
+      boxes.forEach((b) => b.classList.toggle("show", anyHidden));
+      showToast(anyHidden ? "전체 한글 번역을 펼쳤습니다." : "전체 한글 번역을 접었습니다.");
+    });
+
+    [0, 1, 2].forEach((i) => {
+      document.getElementById(`listenPart${i}`).addEventListener("click", () => speak(PASSAGES[i]));
+      document.getElementById(`krPart${i}`).addEventListener("click", () => {
+        document.getElementById(`krBox${i}`).classList.toggle("show");
+      });
+    });
+
+    document.getElementById("shuffleOrderBtn").addEventListener("click", () => initOrder(true));
+    document.getElementById("checkOrderBtn").addEventListener("click", checkOrder);
+
+    document.getElementById("buildStoryBtn").addEventListener("click", () => {
+      renderCompletedStory(true);
+      addScore(10);
+      showToast("스토리가 완성되고 한글 번역이 생성되었습니다! (+10 pts)");
+    });
+
+    document.getElementById("readBuiltBtn").addEventListener("click", () => {
+      const text = renderCompletedStory(true);
+      speak(text);
+    });
+
+    document.getElementById("toggleBuiltKrBtn").addEventListener("click", () => {
+      const panel = document.getElementById("completedPanel");
+      if (!panel.classList.contains("show")) {
+        renderCompletedStory(true);
+        return;
+      }
+      const krWrap = document.getElementById("completedKrWrap");
+      const hidden = krWrap.style.display === "none";
+      krWrap.style.display = hidden ? "block" : "none";
+    });
+
+    renderQuestions();
+    initOrder(true);
+  </script>
+</body>
+</html>
